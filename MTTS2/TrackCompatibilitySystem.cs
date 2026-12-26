@@ -2,9 +2,13 @@
 using Game;
 using Game.Common;
 using Game.Net;
+using Game.Pathfind;
 using Game.Prefabs;
+using Game.Tools;
 using Unity.Collections;
 using Unity.Entities;
+using Edge = Game.Net.Edge;
+using SubLane = Game.Net.SubLane;
 
 namespace MTTS2
 {
@@ -13,6 +17,7 @@ namespace MTTS2
         private EntityQuery m_TrackQuery;
         private EntityQuery m_TrackLaneQuery;
         private EntityQuery m_RouteConnQuery;
+        private EntityQuery m_ExistingEdgeQuery;
         private PrefabSystem m_PrefabSystem;
 
         protected override void OnCreate()
@@ -39,6 +44,21 @@ namespace MTTS2
                 All = new[] { ComponentType.ReadWrite<RouteConnectionData>() },
                 None = new[] { ComponentType.ReadOnly<Deleted>() }
             });
+
+            // 既存の Edge（線路かどうかは Prefab の TrackData で判定する）
+            m_ExistingEdgeQuery = GetEntityQuery(new EntityQueryDesc
+            {
+                All = new[]
+                {
+                    ComponentType.ReadOnly<Edge>(),
+                    ComponentType.ReadOnly<PrefabRef>()
+                },
+                None = new[]
+                {
+                    ComponentType.ReadOnly<Deleted>(),
+                    ComponentType.ReadOnly<Temp>()
+                }
+            });
         }
 
         protected override void OnGameLoadingComplete(Purpose purpose, GameMode mode)
@@ -50,6 +70,7 @@ namespace MTTS2
             {
                 ApplyTrackCompatibility();
                 ApplyRouteCompatibility();
+                RefreshExistingTracksAndPathfind();
             }
         }
 
@@ -163,6 +184,63 @@ namespace MTTS2
             }
             connEntities.Dispose();
             Mod.log.Info($"[MTTS2] RouteConnectionData updated: {connUpdated} entities.");
+        }
+
+        private void RefreshExistingTracksAndPathfind()
+        {
+            using var toUpdate = new NativeHashSet<Entity>(512, Allocator.Temp);
+
+            using var edges = m_ExistingEdgeQuery.ToEntityArray(Allocator.Temp);
+            for (int i = 0; i < edges.Length; i++)
+            {
+                Entity edgeEntity = edges[i];
+                PrefabRef prefabRef = EntityManager.GetComponentData<PrefabRef>(edgeEntity);
+
+                // Prefab に TrackData がある線路 Edge だけを対象にする
+                if (!EntityManager.Exists(prefabRef.m_Prefab) ||
+                    !EntityManager.HasComponent<TrackData>(prefabRef.m_Prefab))
+                {
+                    continue;
+                }
+
+                toUpdate.Add(edgeEntity);
+
+                Edge edge = EntityManager.GetComponentData<Edge>(edgeEntity);
+                if (edge.m_Start != Entity.Null) toUpdate.Add(edge.m_Start);
+                if (edge.m_End != Entity.Null) toUpdate.Add(edge.m_End);
+            }
+
+            int updatedCount = 0;
+            foreach (Entity entity in toUpdate)
+            {
+                if (!EntityManager.Exists(entity)) continue;
+
+                if (!EntityManager.HasComponent<Updated>(entity))
+                {
+                    EntityManager.AddComponent<Updated>(entity);
+                }
+                if (!EntityManager.HasComponent<PathfindUpdated>(entity))
+                {
+                    EntityManager.AddComponent<PathfindUpdated>(entity);
+                }
+
+                if (EntityManager.HasBuffer<SubLane>(entity))
+                {
+                    var subLanes = EntityManager.GetBuffer<SubLane>(entity);
+                    for (int j = 0; j < subLanes.Length; j++)
+                    {
+                        Entity lane = subLanes[j].m_SubLane;
+                        if (EntityManager.Exists(lane) && !EntityManager.HasComponent<PathfindUpdated>(lane))
+                        {
+                            EntityManager.AddComponent<PathfindUpdated>(lane);
+                        }
+                    }
+                }
+
+                updatedCount++;
+            }
+
+            Mod.log.Info($"[MTTS2] Refreshed existing track entities (Updated + PathfindUpdated): {updatedCount}");
         }
     }
 }
