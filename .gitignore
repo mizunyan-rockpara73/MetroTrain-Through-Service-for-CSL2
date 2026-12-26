@@ -6,6 +6,7 @@ obj/
 
 # Visual Studio / User-specific files
 .vs/
+Library/
 *.user
 *.suo
 *.sln.docstates
@@ -14,5 +15,5 @@ obj/
 Thumbs.db
 .DS_Store
 
-# Paradox Mods / Local publish artifacts (必要ならコメントアウト外してな)
+# Paradox Mods / Local publish artifacts (蠢�隕√↑繧峨さ繝｡繝ｳ繝医い繧ｦ繝亥､悶＠縺ｦ縺ｪ)
 # *.cok
