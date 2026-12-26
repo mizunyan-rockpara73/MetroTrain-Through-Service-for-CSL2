@@ -1,35 +1,101 @@
 ﻿<Publish>
-	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
-	<ModId Value="" />
-	<!--Name of the mod to display to players-->
-	<DisplayName Value="MTTS2" />
-	<!--Short description of the mod-->
-	<ShortDescription Value="Allows metro and train tracks to connect." />
-	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
-	<!--LongDescription Value="Allows metro and train tracks to connect." /-->
-	<LongDescription>
-Allows metro and train tracks to connect.
-	</LongDescription>
-	<!--Thumbnail-->
-	<Thumbnail Value="Properties/Thumbnail.png" />
-	<!--Screenshot, can be set multiple times-->
-	<Screenshot Value="" />
-	<!--Tag, can be set multiple times-->
-	<Tag Value="" />
-	<!--Link to the forum post where the mod can be discussed-->
-	<ForumLink Value="" />
-	<!--Version of the mod-->
-	<ModVersion Value="1.0" />
-	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.0.*" />
-	<!--Dependency for the mod, can be set multiple times-->
-	<Dependency Id="" />
-	<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
-	<RequiredDLC Value="" />
-	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog Value="" />
-	<!--<ChangeLog>
-	</ChangeLog>-->
-	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-	<ExternalLink Type="" Url="" />
+  <!-- 初回公開時は空のままにする -->
+  <ModId Value="174278" />
+  <!-- Modの表示名 -->
+  <DisplayName Value="Metro Train Through Service (MTTS2)" />
+  <!-- 一覧用の短い説明文 -->
+  <ShortDescription Value="Enables through service between Train and Subway networks—shared tracks, junctions, and station platforms." />
+  <!-- 詳細ページの説明文（Markdown可） -->
+  <LongDescription>
+	  ### Overview
+
+	  **Metro Train Through Service (MTTS2)** is a code mod for Cities: Skylines II that allows direct connections between **Train** and **Subway** tracks, enabling mutual through service—just like JR, private railways, and subway lines in Japan.
+
+	  ### How to Use
+
+	  1.  Load your save file with this mod enabled.
+	  2.  Lay tracks as usual and directly connect Subway and Train tracks wherever you want.
+	  3.  Create lines using either Train or Subway as you prefer.
+
+	  ### Notes
+
+	  *   Existing transit lines continue to operate normally.
+	  *   You can also run Train lines solely on Subway tracks, or Subway lines solely on Train tracks.
+
+	  ### Caveats
+
+	  *   Verified with vanilla tracks; custom tracks from asset mods may not work properly.
+	  *   Track visuals remain unchanged (this mod does not unify track appearances).
+	  *   Ground or elevated connections are recommended when joining Subway and Train tracks. Tunnel connections may not work properly.
+	  *   Behavior with outside connection trains has not been tested.
+	  *   Before unloading this mod, please remove all connection points and through-service lines.
+
+	  ### Development
+
+	  This mod was developed with the assistance of Gemini. Mod design and testing were performed by the author, while Gemini was used for coding assistance.
+
+	  ### Mod Name
+
+	  Although Cities: Skylines II uses the term "Subway", this mod keeps the name aligned with the previously released CSL1 version ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887384)).
+
+	  ### Bug Reports / Feedback
+
+	  If you encounter any bugs or issues, please report them in the GitHub Issues. Including a brief description of the issue along with your Modding.log / Player.log will greatly help with troubleshooting.
+
+	  ### 概要
+
+	  「Metro Train Through Service (MTTS2)」は、地上鉄道（Train）と地下鉄（Subway）の線路を直接繋ぎ、相互直通運転を可能にするコードMODです。 日本でよく見かける、JR・私鉄と地下鉄の乗り入れを再現できます。
+
+	  ### 使い方
+
+	  1.  MODを有効化した状態でセーブデータを読み込みます。
+	  2.  通常通り線路を敷設します。SubwayとTrainの線路を任意の場所で直接繋ぎます。
+	  3.  TrainとSubway、お好きな方で路線設定してください。
+
+	  ### 備考
+
+	  *   既存の路線はそのまま稼働できます。
+	  *   地下鉄内のみでTrain路線を、Train線内で地下鉄路線を設定することも可能です。
+
+	  ### 注意点
+
+	  *   バニラの線路で動作確認しています。アセットMODの線路では正常に機能しない場合があります。
+	  *   線路の見た目はそのままです（線路の見た目を揃える機能は実装していません）。
+	  *   Subway線路とTrain線路の接続は、地上または高架をおすすめします。トンネル内では正常に接続が行えない可能性があります。
+	  *   外部接続列車での動作検証はいたしておりません。
+	  *   当MODをアンロードする際は、事前に接続点と直通路線をすべて削除してください。
+
+	  ### 開発について
+
+	  当MODはGeminiの支援を受けて制作しました。MOD設計と動作テストを当方で行い、Geminiはコーディング支援で使用しています。
+
+	  ### MOD名について
+
+	  CSL2の地下鉄は「Subway」表記ですが、先にリリース済のCSL1用MOD([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3842887384))と名称を合わせる形としています。
+
+	  ### 不具合報告・フィードバック
+
+	  不具合や動作の不安定な点を見つけた場合は、 GitHub Issues までお気軽にご報告ください。その際、発生状況や Modding.log / Player.log を添えていただけると原因の特定がスムーズになり助かります。
+  </LongDescription>
+  <!-- サムネイル画像パス（1:1推奨） -->
+  <Thumbnail Value="Properties/Thumbnail.png" />
+  <!-- スクリーンショット（16:9推奨） -->
+  <Screenshot Value="Properties/Screenshot1.png" />
+  <Screenshot Value="Properties/Screenshot2.png" />
+  <Screenshot Value="Properties/Screenshot3.png" />
+  <Screenshot Value="Properties/Screenshot4.png" />
+  <Screenshot Value="Properties/Screenshot5.png" />
+  <Screenshot Value="Properties/Screenshot6.png" />
+  <!-- カテゴリタグ -->
+  <Tag Value="Code Mod" />
+  <!-- 外部リンク（自分のGitHub URLに差し替えてな） -->
+  <ExternalLink Type="github" Url="https://github.com/mizunyan-rockpara73/MetroTrain-Through-Service-for-CSL2" />
+  <!-- バージョン情報 -->
+  <ModVersion Value="1.0.2" />
+  <!-- 対応ゲームバージョン（現在のCS2環境に合わせて調整） -->
+  <GameVersion Value="1.7.*" />
+  <!-- 変更ログ -->
+  <ChangeLog>
+- Initial release.
+  </ChangeLog>
 </Publish>
